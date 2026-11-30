@@ -358,19 +358,10 @@ if (e.key === "Escape") {
 
 });
 
-<script>
-    const inquiryToggle = document.getElementById('inquiryToggle');
-    const inquiryOptions = document.getElementById('inquiryOptions');
-    const inquiryIcon = document.getElementById('inquiryIcon');
+/* ========================================
+FLOATING INQUIRIES MENU
+========================================= */
 
-    inquiryToggle.addEventListener('click', function () {
-        inquiryOptions.classList.toggle('show');
-
-        inquiryIcon.textContent = inquiryOptions.classList.contains('show')
-            ? '×'
-            : '+';
-    });
-<script>
 document.addEventListener('DOMContentLoaded', function () {
 
     const inquiryToggle = document.getElementById('inquiryToggle');
@@ -381,20 +372,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         inquiryToggle.addEventListener('click', function () {
 
-            inquiryOptions.classList.toggle('show');
+            const isOpen = inquiryOptions.classList.toggle('show');
 
-            if (inquiryOptions.classList.contains('show')) {
-                inquiryIcon.textContent = '×';
-            } else {
-                inquiryIcon.textContent = '+';
-            }
+            inquiryIcon.textContent = isOpen ? '×' : '+';
 
         });
 
-    } else {
-        console.error('Inquiry menu elements not found.');
     }
 
 });
-</script>
-</script>
