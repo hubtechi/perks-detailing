@@ -357,3 +357,17 @@ if (e.key === "Escape") {
 }
 
 });
+
+<script>
+    const inquiryToggle = document.getElementById('inquiryToggle');
+    const inquiryOptions = document.getElementById('inquiryOptions');
+    const inquiryIcon = document.getElementById('inquiryIcon');
+
+    inquiryToggle.addEventListener('click', function () {
+        inquiryOptions.classList.toggle('show');
+
+        inquiryIcon.textContent = inquiryOptions.classList.contains('show')
+            ? '×'
+            : '+';
+    });
+</script>
