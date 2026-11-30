@@ -1713,10 +1713,20 @@ textarea:focus {
     color: #000;
 }
 
-/* WHATSAPP */
+/* WHATSAPP ICON BUTTON */
 .whatsapp-option {
-    background: #25D366;
-    color: white;
+    background: #25D366 !important;
+    color: #fff !important;
+    width: 52px !important;
+    height: 52px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 25px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
+    align-self: flex-end !important;
 }
 
 /* MAIN INQUIRIES BUTTON */
