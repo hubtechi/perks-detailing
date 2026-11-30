@@ -1762,3 +1762,16 @@ textarea:focus {
         font-size: 13px;
     }
 }
+
+
+/* PREMIUM WASH - DISPLAY FULL IMAGE */
+
+.premium-wash-card > img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    aspect-ratio: auto !important;
+    display: block;
+}
