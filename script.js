@@ -370,4 +370,31 @@ if (e.key === "Escape") {
             ? '×'
             : '+';
     });
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const inquiryToggle = document.getElementById('inquiryToggle');
+    const inquiryOptions = document.getElementById('inquiryOptions');
+    const inquiryIcon = document.getElementById('inquiryIcon');
+
+    if (inquiryToggle && inquiryOptions && inquiryIcon) {
+
+        inquiryToggle.addEventListener('click', function () {
+
+            inquiryOptions.classList.toggle('show');
+
+            if (inquiryOptions.classList.contains('show')) {
+                inquiryIcon.textContent = '×';
+            } else {
+                inquiryIcon.textContent = '+';
+            }
+
+        });
+
+    } else {
+        console.error('Inquiry menu elements not found.');
+    }
+
+});
+</script>
 </script>
