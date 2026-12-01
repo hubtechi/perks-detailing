@@ -1774,7 +1774,9 @@ textarea:focus {
     display: block;
 }
 
-.hero h1 {
+.hero-content h1 {
     font-size: clamp(30px, 4vw, 48px) !important;
     line-height: 1.1 !important;
+    max-width: 580px;
+    margin: 18px 0;
 }
