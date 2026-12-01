@@ -1809,95 +1809,81 @@ textarea:focus {
 
 
 
+
 /* =========================================
-   PERKS ABOUT SECTION - FINAL LAYOUT
+   PERKS ABOUT SECTION - CORRECTED LAYOUT
 ========================================= */
 
 .about-section {
-    padding: 65px 20px;
+    padding: 60px 0;
 }
 
 .about-section .about-grid {
     display: grid !important;
-    grid-template-columns: 1.4fr 0.8fr !important;
-    gap: 35px;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 30px;
     align-items: stretch;
-    max-width: 1200px;
-    width: 100%;
+    max-width: 1180px;
     margin: 0 auto;
 }
 
-/* ABOUT PERKS CARD */
-.about-section .about-panel {
-    padding: 30px;
-    width: 100%;
-    box-sizing: border-box;
-    border: 1px solid rgba(232, 173, 40, 0.25);
-    border-radius: 15px;
-    background: linear-gradient(145deg, #11100c, #090909);
-}
-
-.about-section .about-panel h2,
-.about-section .about-why-panel h2 {
-    margin-top: 0;
-    margin-bottom: 20px;
-    font-size: 25px;
-}
-
-.about-section .about-panel p {
-    line-height: 1.7;
-    margin-bottom: 8px;
-}
-
-/* WHY CHOOSE US CARD */
+/* BOTH PANELS */
+.about-section .about-panel,
 .about-section .about-why-panel {
-    padding: 30px;
     width: 100%;
-    box-sizing: border-box;
-    border: 1px solid rgba(232, 173, 40, 0.25);
-    border-radius: 15px;
-    background: linear-gradient(145deg, #11100c, #090909);
+    min-width: 0;
+    padding: 30px;
+    border: 1px solid #44351b;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #17130b, #080808);
 }
 
+/* HEADINGS */
+.about-section h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* ABOUT TEXT */
+.about-section .about-panel p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+/* WHY CHOOSE US LIST */
 .about-section .checks {
     display: flex !important;
     flex-direction: column !important;
-    justify-content: flex-start !important;
     align-items: flex-start !important;
-    gap: 20px !important;
+    justify-content: flex-start !important;
+    gap: 18px;
     width: 100%;
-    padding: 0 !important;
-    margin: 0 !important;
-    list-style: none !important;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .about-section .checks li {
-    display: block;
-    width: 100%;
-    text-align: left !important;
     position: relative;
-    padding-left: 25px !important;
+    width: 100%;
     margin: 0 !important;
-    line-height: 1.6;
+    padding-left: 28px;
+    font-size: 14px;
+    line-height: 1.7;
     white-space: normal;
-    box-sizing: border-box;
 }
 
 .about-section .checks li::before {
     content: "✓";
     position: absolute;
     left: 0;
-    top: 0;
     color: var(--gold);
     font-weight: bold;
 }
 
-/* TABLETS AND MOBILE */
+/* TABLET AND MOBILE */
 @media (max-width: 768px) {
-
-    .about-section {
-        padding: 40px 15px;
-    }
 
     .about-section .about-grid {
         grid-template-columns: 1fr !important;
