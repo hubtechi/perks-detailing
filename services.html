@@ -187,15 +187,16 @@ document.addEventListener("DOMContentLoaded", function () {
 `;
 
         const labels = {
-            name: "Customer Name",
-            phone: "Phone Number",
-            email: "Email Address",
-            vehicle: "Vehicle Make and Model",
-            service: "Service Required",
-            date: "Preferred Date",
-            time: "Preferred Time",
-            message: "Additional Details"
-        };
+    name: "Customer Name",
+    phone: "Phone Number",
+    email: "Email Address",
+    vehicleCategory: "Vehicle Category",
+    vehicle: "Vehicle Make and Model",
+    service: "Service Required",
+    date: "Preferred Date",
+    time: "Preferred Time",
+    message: "Additional Details"
+};
 
         for (const [key, value] of data.entries()) {
 
@@ -204,7 +205,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         }
+const pricingInfo = document.getElementById("servicePriceInfo");
 
+if (pricingInfo && pricingInfo.textContent.trim() !== "") {
+    message += `\n*Service Price & Duration:* ${pricingInfo.textContent}\n`;
+    }
+        
         message += `
 Thank you for choosing PERKS!
 Drive Clean. Drive Fresh. Drive PERKS.`;
@@ -219,6 +225,74 @@ Drive Clean. Drive Fresh. Drive PERKS.`;
 });
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const category = document.getElementById("vehicleCategory");
+    const service = document.getElementById("service");
+    const infoBox = document.getElementById("serviceInfo");
+    const infoText = document.getElementById("servicePriceInfo");
+
+    const prices = {
+        "Premium Wash": {
+            "Sedan": "45 mins — 100 AED",
+            "SUV": "45 mins — 130 AED",
+            "Large SUV": "45 mins — 160 AED"
+        },
+        "Interior Detailing": {
+            "Sedan": "2 hours — 299 AED",
+            "SUV": "3 hours — 399 AED",
+            "Large SUV": "3 hours — 499 AED"
+        },
+        "Polishing": {
+            "Sedan": "2 hours — 449 AED",
+            "SUV": "3 hours — 599 AED",
+            "Large SUV": "3 hours — 749 AED"
+        },
+        "Ceramic Coating": {
+            "Sedan": "3 hours — 900 AED",
+            "SUV": "3 hours — 1,200 AED",
+            "Large SUV": "3 hours — 1,500 AED"
+        },
+        "Headlight Restoration": {
+            "all": "30 mins — 180 AED"
+        }
+    };
+
+    function updateServiceInfo() {
+
+        const selectedCategory = category.value;
+        const selectedService = service.value;
+
+        if (prices[selectedService]) {
+
+            let details = prices[selectedService][selectedCategory];
+
+            if (selectedService === "Headlight Restoration") {
+                details = prices[selectedService]["all"];
+            }
+
+            if (details) {
+                infoText.textContent =
+                    selectedService + " | " +
+                    selectedCategory + " | " + details;
+
+                infoBox.style.display = "block";
+            } else {
+                infoBox.style.display = "none";
+            }
+
+        } else {
+            infoBox.style.display = "none";
+        }
+    }
+
+    category.addEventListener("change", updateServiceInfo);
+    service.addEventListener("change", updateServiceInfo);
+
+});
+</script>
+    
 </body>
 </body></html>
 
