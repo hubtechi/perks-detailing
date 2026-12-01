@@ -1808,3 +1808,57 @@ textarea:focus {
 }
 
 
+/* =========================================
+   ABOUT PERKS - SIDE BY SIDE LAYOUT
+========================================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+}
+
+.about-panel,
+.about-why-panel {
+    width: 100%;
+}
+
+.about-why-panel h2 {
+    margin-bottom: 25px;
+}
+
+.checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.checks li {
+    position: relative;
+    padding-left: 25px;
+}
+
+.checks li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+}
+
