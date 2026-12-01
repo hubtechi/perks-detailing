@@ -1783,3 +1783,28 @@ textarea:focus {
 .white {
     color: #fff;
 }
+
+.checks {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+}
+
+.checks li {
+    white-space: nowrap;
+    list-style: none;
+}
+
+@media (max-width: 768px) {
+    .checks {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 12px 20px;
+    }
+}
+
+
