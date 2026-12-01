@@ -1808,57 +1808,105 @@ textarea:focus {
 }
 
 
+
 /* =========================================
-   ABOUT PERKS - SIDE BY SIDE LAYOUT
+   PERKS ABOUT SECTION - FINAL LAYOUT
 ========================================= */
 
-.about-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    align-items: center;
-    gap: 50px;
+.about-section {
+    padding: 65px 20px;
+}
+
+.about-section .about-grid {
+    display: grid !important;
+    grid-template-columns: 1.4fr 0.8fr !important;
+    gap: 35px;
+    align-items: stretch;
+    max-width: 1200px;
     width: 100%;
+    margin: 0 auto;
 }
 
-.about-panel,
-.about-why-panel {
+/* ABOUT PERKS CARD */
+.about-section .about-panel {
+    padding: 30px;
     width: 100%;
+    box-sizing: border-box;
+    border: 1px solid rgba(232, 173, 40, 0.25);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #11100c, #090909);
 }
 
-.about-why-panel h2 {
-    margin-bottom: 25px;
+.about-section .about-panel h2,
+.about-section .about-why-panel h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 25px;
 }
 
-.checks {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+.about-section .about-panel p {
+    line-height: 1.7;
+    margin-bottom: 8px;
 }
 
-.checks li {
+/* WHY CHOOSE US CARD */
+.about-section .about-why-panel {
+    padding: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid rgba(232, 173, 40, 0.25);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #11100c, #090909);
+}
+
+.about-section .checks {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+}
+
+.about-section .checks li {
+    display: block;
+    width: 100%;
+    text-align: left !important;
     position: relative;
-    padding-left: 25px;
+    padding-left: 25px !important;
+    margin: 0 !important;
+    line-height: 1.6;
+    white-space: normal;
+    box-sizing: border-box;
 }
 
-.checks li::before {
+.about-section .checks li::before {
     content: "✓";
     position: absolute;
     left: 0;
+    top: 0;
     color: var(--gold);
     font-weight: bold;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* TABLETS AND MOBILE */
 @media (max-width: 768px) {
 
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
+    .about-section {
+        padding: 40px 15px;
+    }
+
+    .about-section .about-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+
+    .about-section .about-panel,
+    .about-section .about-why-panel {
+        padding: 22px;
     }
 
 }
-
