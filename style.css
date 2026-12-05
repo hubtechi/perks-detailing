@@ -1784,19 +1784,33 @@ textarea:focus {
     color: #fff;
 }
 
+
+/* =========================================
+   CHECKLIST LAYOUT
+========================================= */
+
 .checks {
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
     width: 100%;
+    list-style: none;
 }
 
 .checks li {
-    white-space: nowrap;
-    list-style: none;
+    width: 100%;
+    white-space: normal;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.checks li::before {
+    content: "✓";
+    color: var(--gold);
+    font-weight: bold;
+    margin-right: 10px;
 }
 
 @media (max-width: 768px) {
@@ -1895,4 +1909,35 @@ textarea:focus {
         padding: 22px;
     }
 
+}
+
+
+/* PACKAGE BOOKING PAGE */
+
+.form-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.form-layout > * {
+    min-width: 0;
+}
+
+.form-layout .panel h2 {
+    line-height: 1.3;
+}
+
+.form-layout aside .checks {
+    margin-bottom: 22px;
+}
+
+.form-layout aside .checks li {
+    white-space: normal;
+}
+
+@media (max-width: 850px) {
+    .form-layout {
+        grid-template-columns: 1fr;
+    }
 }
