@@ -233,31 +233,67 @@ document.addEventListener("DOMContentLoaded", function () {
     const infoBox = document.getElementById("serviceInfo");
     const infoText = document.getElementById("servicePriceInfo");
 
-    const prices = {
-        "Premium Wash": {
-            "Sedan": "45 mins — 100 AED",
-            "SUV": "45 mins — 130 AED",
-            "Large SUV": "45 mins — 160 AED"
-        },
-        "Interior Detailing": {
-            "Sedan": "2 hours — 299 AED",
-            "SUV": "3 hours — 399 AED",
-            "Large SUV": "3 hours — 499 AED"
-        },
-        "Polishing": {
-            "Sedan": "2 hours — 449 AED",
-            "SUV": "3 hours — 599 AED",
-            "Large SUV": "3 hours — 749 AED"
-        },
-        "Ceramic Coating": {
-            "Sedan": "3 hours — 900 AED",
-            "SUV": "3 hours — 1,200 AED",
-            "Large SUV": "3 hours — 1,500 AED"
-        },
-        "Headlight Restoration": {
-            "all": "30 mins — 180 AED"
-        }
-    };
+
+     // the price and time shown once client selects vehicle category
+const prices = {
+    "Premium Wash": {
+        "Sedan": "45 mins — 100 AED",
+        "SUV": "45 mins — 130 AED",
+        "Large SUV": "45 mins — 160 AED"
+    },
+
+    "Interior Detailing": {
+        "Sedan": "2 hours — 299 AED",
+        "SUV": "3 hours — 399 AED",
+        "Large SUV": "3 hours — 499 AED"
+    },
+
+    "Polishing": {
+        "Sedan": "2 hours — 449 AED",
+        "SUV": "3 hours — 599 AED",
+        "Large SUV": "3 hours — 749 AED"
+    },
+
+    "Ceramic Coating": {
+        "Sedan": "3 hours — 900 AED",
+        "SUV": "3 hours — 1,200 AED",
+        "Large SUV": "3 hours — 1,500 AED"
+    },
+
+    "Headlight Restoration": {
+        "all": "30 mins — 180 AED"
+    },
+
+    // ENGINE BAY CLEANING
+    "Engine Bay Cleaning": {
+        "Sedan": "30 minutes — 150 AED",
+        "SUV": "30 minutes — 180 AED",
+        "Large SUV": "30 minutes — 220 AED"
+    }
+
+    /*
+    =========================================
+    LEATHER CARE - PENDING CLIENT CONFIRMATION
+    =========================================
+
+    "Leather Care": {
+        "Sedan": "DURATION — PRICE AED",
+        "SUV": "DURATION — PRICE AED",
+        "Large SUV": "DURATION — PRICE AED"
+    },
+
+    =========================================
+    FLEET VEHICLE CARE - PENDING CLIENT CONFIRMATION
+    =========================================
+
+    "Fleet Vehicle Care": {
+        "Sedan": "DURATION — PRICE AED",
+        "SUV": "DURATION — PRICE AED",
+        "Large SUV": "DURATION — PRICE AED"
+    }
+    */
+};
+
 
     function updateServiceInfo() {
 
@@ -295,4 +331,3 @@ document.addEventListener("DOMContentLoaded", function () {
     
 </body>
 </body></html>
-
