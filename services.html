@@ -225,6 +225,7 @@ Drive Clean. Drive Fresh. Drive PERKS.`;
 });
 </script>
 
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -233,91 +234,77 @@ document.addEventListener("DOMContentLoaded", function () {
     const infoBox = document.getElementById("serviceInfo");
     const infoText = document.getElementById("servicePriceInfo");
 
+    const prices = {
 
-     // the price and time shown once client selects vehicle category
-const prices = {
-    "Premium Wash": {
-        "Sedan": "45 mins — 100 AED",
-        "SUV": "45 mins — 130 AED",
-        "Large SUV": "45 mins — 160 AED"
-    },
+        "Premium Wash": {
+            "Sedan": "45 mins — AED 100",
+            "SUV": "45 mins — AED 130",
+            "Large SUV": "45 mins — AED 160"
+        },
 
-    "Interior Detailing": {
-        "Sedan": "2 hours — 299 AED",
-        "SUV": "3 hours — 399 AED",
-        "Large SUV": "3 hours — 499 AED"
-    },
+        "Interior Detailing": {
+            "Sedan": "2 hours — AED 299",
+            "SUV": "3 hours — AED 399",
+            "Large SUV": "3 hours — AED 499"
+        },
 
-    "Polishing": {
-        "Sedan": "2 hours — 449 AED",
-        "SUV": "3 hours — 599 AED",
-        "Large SUV": "3 hours — 749 AED"
-    },
+        "Polishing": {
+            "Sedan": "2 hours — AED 449",
+            "SUV": "3 hours — AED 599",
+            "Large SUV": "3 hours — AED 749"
+        },
 
-    "Ceramic Coating": {
-        "Sedan": "3 hours — 900 AED",
-        "SUV": "3 hours — 1,200 AED",
-        "Large SUV": "3 hours — 1,500 AED"
-    },
+        "Ceramic Coating": {
+            "Sedan": "3 hours — AED 900",
+            "SUV": "3 hours — AED 1,200",
+            "Large SUV": "3 hours — AED 1,500"
+        },
 
-    "Headlight Restoration": {
-        "all": "30 mins — 180 AED"
-    },
+        "Headlight Restoration": {
+            "all": "30 mins — AED 180"
+        },
 
-    // ENGINE BAY CLEANING
-    "Engine Bay Cleaning": {
-        "Sedan": "30 minutes — 150 AED",
-        "SUV": "30 minutes — 180 AED",
-        "Large SUV": "30 minutes — 220 AED"
-    }
+        "Engine Bay Cleaning": {
+            "Sedan": "30 minutes — AED 150",
+            "SUV": "30 minutes — AED 180",
+            "Large SUV": "30 minutes — AED 220"
+        },
 
-  /* 
-    =========================================
-    LEATHER CARE - PENDING CLIENT CONFIRMATION 
-    =========================================
- */
-    "Leather Care": {
-        "Sedan": "30 minutes — PRICE 179 AED",
-        "SUV": "30 minutes — PRICE 229 AED",
-        "Large SUV": "30 minutes — PRICE 279 AED"
-    }
-    
-/*
-    =========================================
-    FLEET VEHICLE CARE - PENDING CLIENT CONFIRMATION
-    =========================================
-
-    "Fleet Vehicle Care": {
-        "Sedan": "DURATION — PRICE AED",
-        "SUV": "DURATION — PRICE AED",
-        "Large SUV": "DURATION — PRICE AED"
-    }
-    */
-};
-
+        "Leather Care": {
+            "Sedan": "30 minutes — AED 179",
+            "SUV": "30 minutes — AED 229",
+            "Large SUV": "30 minutes — AED 279"
+        }
+    };
 
     function updateServiceInfo() {
 
         const selectedCategory = category.value;
         const selectedService = service.value;
 
-        if (prices[selectedService]) {
+        if (!selectedCategory || !selectedService) {
+            infoBox.style.display = "none";
+            return;
+        }
 
-            let details = prices[selectedService][selectedCategory];
+        const servicePrices = prices[selectedService];
 
-            if (selectedService === "Headlight Restoration") {
-                details = prices[selectedService]["all"];
-            }
+        if (!servicePrices) {
+            infoBox.style.display = "none";
+            return;
+        }
 
-            if (details) {
-                infoText.textContent =
-                    selectedService + " | " +
-                    selectedCategory + " | " + details;
+        const details = servicePrices["all"] ||
+                        servicePrices[selectedCategory];
 
-                infoBox.style.display = "block";
-            } else {
-                infoBox.style.display = "none";
-            }
+        if (details) {
+
+            infoText.textContent =
+                selectedService + " | " +
+                selectedCategory + " | " +
+                details;
+
+            infoBox.style.display = "block";
 
         } else {
             infoBox.style.display = "none";
@@ -327,8 +314,12 @@ const prices = {
     category.addEventListener("change", updateServiceInfo);
     service.addEventListener("change", updateServiceInfo);
 
+    // Update automatically if fields are preselected
+    updateServiceInfo();
+
 });
 </script>
+
     
 </body>
 </body></html>
