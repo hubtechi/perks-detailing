@@ -8,7 +8,7 @@ const PERKS_BOOKING_LINKS = {
 
     /* ---------- INDIVIDUAL SERVICES (19) ---------- */
     "Premium Wash": {
-        "Sedan": "",
+        "Sedan": "file:///C:/Users/h.rtwothomio/Downloads/index.html",
         "SUV": "",
         "Large SUV": ""
     },
