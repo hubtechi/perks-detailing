@@ -1,15 +1,18 @@
 
+/* =====================================================
+   PERKS CAR WASH & DETAILING
+   MAIN WEBSITE JAVASCRIPT
+   Email submissions: Web3Forms (handled by HTML forms)
+   WhatsApp: Direct WhatsApp links
+===================================================== */
+
+
 /* ================= PERKS WEBSITE SETTINGS ================= */
 
 const PERKS_CONFIG = {
-    companyEmail: "YOUR_COMPANY_EMAIL@example.com",
-    whatsappNumber: "+971586778562",
-
-    emailJsPublicKey: "YOUR_EMAILJS_PUBLIC_KEY",
-    emailJsServiceId: "YOUR_EMAILJS_SERVICE_ID",
-    bookingTemplateId: "YOUR_BOOKING_TEMPLATE_ID",
-    quotationTemplateId: "YOUR_QUOTATION_TEMPLATE_ID"
+    whatsappNumber: "+971586778562"
 };
+
 
 /* ================= GENERAL FUNCTIONS ================= */
 
@@ -17,14 +20,18 @@ function navToggle() {
     document.querySelector(".navlinks")?.classList.toggle("open");
 }
 
+
 function money(n) {
     return new Intl.NumberFormat("en-US").format(n);
 }
 
+
 function whatsappLink(message) {
     const number = PERKS_CONFIG.whatsappNumber.replace(/\D/g, "");
+
     return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
+
 
 function openWhatsApp(message) {
     const number = PERKS_CONFIG.whatsappNumber;
@@ -37,6 +44,7 @@ function openWhatsApp(message) {
     window.open(whatsappLink(message), "_blank", "noopener");
 }
 
+
 /* ================= HOMEPAGE SLIDESHOW ================= */
 
 function initSlides() {
@@ -45,31 +53,33 @@ function initSlides() {
 
     if (!slides.length) return;
 
-    let i = 0;
+    let currentSlide = 0;
 
-    function show(n) {
-        slides.forEach((s, k) =>
-            s.classList.toggle("active", k === n)
-        );
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === index);
+        });
 
-        dots.forEach((d, k) =>
-            d.classList.toggle("active", k === n)
-        );
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === index);
+        });
 
-        i = n;
+        currentSlide = index;
     }
 
-    dots.forEach((d, k) =>
-        d.addEventListener("click", () => show(k))
-    );
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => showSlide(index));
+    });
 
     setInterval(() => {
-        show((i + 1) % slides.length);
+        showSlide((currentSlide + 1) % slides.length);
     }, 4500);
 }
 
-/* ================= BOOKING FORM ================= */
 
+/* ================= SERVICE BOOKING / WHATSAPP ================= */
+
+// Not called: booking-form.js handles this button (calling both opened WhatsApp twice).
 function initBooking() {
     const form = document.querySelector("#bookingForm");
 
@@ -80,6 +90,11 @@ function initBooking() {
         document.querySelector("#sendBookingWhatsApp");
 
     if (!whatsappBtn) return;
+
+    // Prevent duplicate listeners if this function is called again.
+    if (whatsappBtn.dataset.whatsappInitialized === "true") return;
+
+    whatsappBtn.dataset.whatsappInitialized = "true";
 
     whatsappBtn.addEventListener("click", function(e) {
         e.preventDefault();
@@ -99,15 +114,15 @@ function initBooking() {
 Reference: ${ref}
 
 *Customer Details*
-Name: ${d.name}
-Phone: ${d.phone}
-Email: ${d.email}
-Vehicle: ${d.vehicle}
+Name: ${d.name || "N/A"}
+Phone: ${d.phone || "N/A"}
+Email: ${d.email || "N/A"}
+Vehicle: ${d.vehicle || "N/A"}
 
 *Appointment Details*
-Service: ${d.service}
-Preferred Date: ${d.date}
-Preferred Time: ${d.time}
+Service: ${d.service || "N/A"}
+Preferred Date: ${d.date || "N/A"}
+Preferred Time: ${d.time || "N/A"}
 
 Additional Details: ${d.message || "N/A"}
 
@@ -117,6 +132,7 @@ Drive Clean. Drive Fresh. Drive PERKS.`;
         openWhatsApp(message);
     });
 }
+
 
 /* ================= QUOTATION FORM ================= */
 
@@ -131,12 +147,19 @@ function initQuotation() {
     const emailServices = document.querySelector("#emailServices");
     const emailTotal = document.querySelector("#emailTotal");
 
+    if (!totalEl || !selectedEl || !emailServices || !emailTotal) {
+        console.warn(
+            "PERKS quotation: One or more quotation display/email fields are missing."
+        );
+        return;
+    }
+
     function selected() {
         return [...form.querySelectorAll(
             'input[name="service"]:checked'
-        )].map(x => ({
-            name: x.dataset.name,
-            price: Number(x.value)
+        )].map(input => ({
+            name: input.dataset.name || input.value,
+            price: Number(input.value)
         }));
     }
 
@@ -144,7 +167,8 @@ function initQuotation() {
         const items = selected();
 
         const total = items.reduce(
-            (sum, item) => sum + item.price, 0
+            (sum, item) => sum + item.price,
+            0
         );
 
         totalEl.textContent = "AED " + money(total);
@@ -158,12 +182,14 @@ function initQuotation() {
             `).join("")
             : "<p class='hint'>No services selected yet.</p>";
 
+        // These values are submitted to Web3Forms.
         emailServices.value = items.map(item =>
             `${item.name} - AED ${money(item.price)}`
         ).join("\n");
 
         emailTotal.value = "AED " + money(total);
     }
+
 
     /* Update quotation when services are selected */
 
@@ -173,64 +199,77 @@ function initQuotation() {
 
     update();
 
+
     /* Print / Save PDF */
 
     document.querySelector("#printQuote")?.addEventListener("click", () => {
         window.print();
     });
 
-    /* Send quotation through email */
+
+    /* Submit quotation through Web3Forms */
 
     form.addEventListener("submit", function(e) {
-        e.preventDefault();
-
         update();
 
         const items = selected();
 
         if (!items.length) {
+            e.preventDefault();
             alert("Please select at least one service.");
             return;
         }
 
-        if (!form.reportValidity()) return;
+        if (!form.reportValidity()) {
+            e.preventDefault();
+            return;
+        }
 
-        HTMLFormElement.prototype.submit.call(form);
+        /*
+          Do not prevent the normal form submission.
+          Web3Forms receives the form directly.
+        */
     });
+
 
     /* Send quotation through WhatsApp */
 
-    document.querySelector("#quoteWhatsApp")?.addEventListener("click", function(e) {
-        e.preventDefault();
+    const quoteWhatsApp = document.querySelector("#quoteWhatsApp");
 
-        if (!form.reportValidity()) return;
+    if (quoteWhatsApp) {
 
-        const d = Object.fromEntries(
-            new FormData(form).entries()
-        );
+        quoteWhatsApp.addEventListener("click", function(e) {
+            e.preventDefault();
 
-        const items = selected();
+            if (!form.reportValidity()) return;
 
-        if (!items.length) {
-            alert("Please select at least one service.");
-            return;
-        }
+            const d = Object.fromEntries(
+                new FormData(form).entries()
+            );
 
-        const total = items.reduce(
-            (sum, item) => sum + item.price, 0
-        );
+            const items = selected();
 
-        const lines = items.map(item =>
-            `${item.name}: AED ${money(item.price)}`
-        ).join("\n");
+            if (!items.length) {
+                alert("Please select at least one service.");
+                return;
+            }
 
-        const message =
+            const total = items.reduce(
+                (sum, item) => sum + item.price,
+                0
+            );
+
+            const lines = items.map(item =>
+                `${item.name}: AED ${money(item.price)}`
+            ).join("\n");
+
+            const message =
 `*PERKS CAR WASH & DETAILING*
 *NEW QUOTATION REQUEST*
 
 *Customer Details*
-Name: ${d.name}
-Phone: ${d.phone}
+Name: ${d.name || "N/A"}
+Phone: ${d.phone || "N/A"}
 Email: ${d.email || "N/A"}
 Vehicle: ${d.vehicle || "N/A"}
 
@@ -245,20 +284,14 @@ ${d.notes || "N/A"}
 Thank you for choosing PERKS!
 Drive Clean. Drive Fresh. Drive PERKS.`;
 
-        openWhatsApp(message);
-    });
+            openWhatsApp(message);
+        });
+    }
 }
 
-/* ================= INITIALIZE WEBSITE ================= */
 
-document.addEventListener("DOMContentLoaded", () => {
-    initSlides();
-    initBooking();
-    initQuotation();
-});
+/* ================= ZOHO BOOKING MODAL ================= */
 
-
-// OPEN ZOHO BOOKING
 function openZohoBooking() {
     const modal = document.getElementById("zohoBookingModal");
 
@@ -268,7 +301,7 @@ function openZohoBooking() {
     document.body.style.overflow = "hidden";
 }
 
-// CLOSE ZOHO BOOKING
+
 function closeZohoBooking() {
     const modal = document.getElementById("zohoBookingModal");
 
@@ -278,106 +311,53 @@ function closeZohoBooking() {
     document.body.style.overflow = "";
 }
 
-// ZOHO MODAL EVENTS
-document.addEventListener("DOMContentLoaded", function () {
 
+function initZohoModal() {
     const zohoModal = document.getElementById("zohoBookingModal");
 
-    if (zohoModal) {
-        zohoModal.addEventListener("click", function(event) {
-            if (event.target === zohoModal) {
-                closeZohoBooking();
-            }
-        });
-    }
+    if (!zohoModal) return;
+
+    zohoModal.addEventListener("click", function(event) {
+        if (event.target === zohoModal) {
+            closeZohoBooking();
+        }
+    });
 
     document.addEventListener("keydown", function(event) {
         if (event.key === "Escape") {
             closeZohoBooking();
         }
     });
-
-});
-
-/* ========================================
-SERVICE BOOKING POPUP
-========================================= */
-
-const serviceBookingModal = document.getElementById("serviceBookingModal");
-const selectedServiceName = document.getElementById("selectedServiceName");
-const perksBookingLink = document.getElementById("perksBookingLink");
-const zohoBookingLink = document.getElementById("zohoBookingLink");
-
-document.querySelectorAll(".service-book-link").forEach(link => {
-
-link.addEventListener("click", function(e) {
-
-    e.preventDefault();
-
-    const serviceName = this.getAttribute("data-service");
-
-    selectedServiceName.textContent = serviceName;
-
-    // Pass selected service to PERKS booking page
-    perksBookingLink.href = "services.html?service=" + encodeURIComponent(serviceName);
-
-    // Fleet Vehicle Care: show PERKS booking only
-    if (serviceName === "Fleet Vehicle Care") {
-        zohoBookingLink.style.display = "none";
-    } else {
-        zohoBookingLink.style.display = "inline-block";
-    }
-
-    serviceBookingModal.classList.add("active");
-
-});
-
-});
-
-function closeServiceBooking() {
-serviceBookingModal.classList.remove("active");
 }
 
-// Close when clicking outside popup
 
-serviceBookingModal.addEventListener("click", function(e) {
+/* ================= FLOATING INQUIRIES MENU ================= */
 
-if (e.target === serviceBookingModal) {
-    closeServiceBooking();
+function initInquiryMenu() {
+    const inquiryToggle = document.getElementById("inquiryToggle");
+    const inquiryOptions = document.getElementById("inquiryOptions");
+    const inquiryIcon = document.getElementById("inquiryIcon");
+
+    if (!inquiryToggle || !inquiryOptions || !inquiryIcon) return;
+
+    inquiryToggle.addEventListener("click", function() {
+
+        const isOpen = inquiryOptions.classList.toggle("show");
+
+        inquiryIcon.textContent = isOpen ? "×" : "+";
+
+    });
 }
 
-});
 
-// Close using Escape key
+/* ================= INITIALIZE WEBSITE ================= */
 
-document.addEventListener("keydown", function(e) {
+document.addEventListener("DOMContentLoaded", function() {
 
-if (e.key === "Escape") {
-    closeServiceBooking();
-}
+    initSlides();
+    initQuotation();
 
-});
-
-/* ========================================
-FLOATING INQUIRIES MENU
-========================================= */
-
-document.addEventListener('DOMContentLoaded', function () {
-
-    const inquiryToggle = document.getElementById('inquiryToggle');
-    const inquiryOptions = document.getElementById('inquiryOptions');
-    const inquiryIcon = document.getElementById('inquiryIcon');
-
-    if (inquiryToggle && inquiryOptions && inquiryIcon) {
-
-        inquiryToggle.addEventListener('click', function () {
-
-            const isOpen = inquiryOptions.classList.toggle('show');
-
-            inquiryIcon.textContent = isOpen ? '×' : '+';
-
-        });
-
-    }
+    initZohoModal();
+    initInquiryMenu();
 
 });

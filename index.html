@@ -9,22 +9,6 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <style>
-        /* Keep service booking button labels clearly readable on the gold background. */
-        .service-book-link,
-        .service-book-link:visited,
-        .service-book-link:hover,
-        .service-book-link:focus,
-        .service-book-link:active {
-            color: #17130a !important;
-            -webkit-text-fill-color: #17130a !important;
-            opacity: 1 !important;
-            font-weight: 700 !important;
-            text-decoration: none !important;
-            text-shadow: none !important;
-        }
-    </style>
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
@@ -101,13 +85,17 @@
 
     <br>
     </p>
-    <a class="btn" href="#services">
+    <a class="btn book-now" href="#services">
+        Book Now
+    </a>
+
+    <a class="btn secondary" href="#services">
         Explore Our Services →
     </a>
 
     <br>
 
-    <a class="btn" href="#packages">
+    <a class="btn secondary" href="#packages">
         Explore Our Packages →
     </a>
 
@@ -215,7 +203,7 @@
                  alt="Professional Car Polishing">
             <div class="package-content">
                 <h3>Polishing</h3>
-                <p>Protection against Dubai sun and dust.</p>
+                <p>Enhances paint gloss and removes minor surface imperfections.</p>
                 <a href="#" class="btn package-btn service-book-link"
    data-service="Polishing">
     Book This Service →
@@ -243,7 +231,7 @@
 alt="Headlight Restoration">
             <div class="package-content">
                 <h3>Headlight Restoration</h3>
-                <p>Restore cloudy headlights.</p>
+                <p>Restore cloudy headlights</p>
                 <a href="#" class="btn package-btn service-book-link"
    data-service="Headlight Restoration">
     Book This Service →
@@ -507,45 +495,6 @@ alt="Fleet Vehicle Care">
 </main>
 
     <!-- SERVICE BOOKING MODAL -->
-<div id="serviceBookingModal" class="service-booking-modal">
-
-    <div class="service-booking-modal-content">
-
-        <button class="service-booking-close"
-                onclick="closeServiceBooking()"
-                aria-label="Close popup">
-            &times;
-        </button>
-
-        <h2>Book Your Service</h2>
-
-        <p id="selectedServiceName"></p>
-
-        <p class="booking-choice-text">
-            Choose your preferred booking method.
-        </p>
-
-        <div class="service-booking-options">
-
-            <a id="perksBookingLink"
-               href="services.html"
-               class="btn service-booking-option">
-                BOOK VIA PERKS →
-            </a>
-
-            <a id="zohoBookingLink"
-               href="https://perkscarwashanddetailingllc.zohobookings.com/perkscarwashanddetailingllc/#/perkscarwashanddetailingllc"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn zoho-booking-option">
-                BOOK ONLINE →
-            </a>
-
-        </div> 
-
-    </div>
-
-</div>
 <!-- =========================================
      FAQ SECTION
 ========================================= -->
@@ -727,27 +676,40 @@ alt="Fleet Vehicle Care">
 
 </footer>
 
+
 <!-- FLOATING INQUIRIES MENU -->
 <div class="inquiry-float">
 
     <div class="inquiry-options" id="inquiryOptions">
 
-        <a href="tel:+971586778562" class="inquiry-option call-option">
+        <!-- CALL PERKS -->
+        <a href="tel:+971586778562"
+           class="inquiry-option call-option">
             ☎ Call PERKS
         </a>
 
-        <a href="https://wa.me/+971586778562"
-   class="inquiry-option whatsapp-option"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="WhatsApp PERKS">
+        <!-- WHATSAPP PERKS -->
+        <a href="https://wa.me/971586778562"
+           class="inquiry-option whatsapp-option"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="WhatsApp PERKS">
 
-    <i class="fab fa-whatsapp"></i>
+            <i class="fab fa-whatsapp"></i>
+        </a>
 
+        <!-- EMAIL PERKS -->
+        <a href="mailto:info@perkscarwash.ae?subject=PERKS%20Car%20Wash%20Inquiry"
+           class="inquiry-option email-option"
+           aria-label="Email PERKS">
+
+            <i class="fas fa-envelope"></i>
+            Email PERKS
         </a>
 
     </div>
 
+    <!-- INQUIRY TOGGLE -->
     <button class="inquiry-toggle" id="inquiryToggle">
         <span id="inquiryIcon">+</span> Inquiries
     </button>
@@ -755,7 +717,10 @@ alt="Fleet Vehicle Care">
 </div>
 
 
-<script src="script.js"></script>
+
+<script src="script.js?v=4"></script>
+<script src="booking-links.js"></script>
+<script src="booking.js"></script>
 
 </body>
 </html>

@@ -10,193 +10,12 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+  <link rel="stylesheet" href="package.css">
   <style>
-    :root {
-      --package-gold: #c9a45c;
-      --package-dark: #090909;
-      --package-panel: #151515;
-    }
-
-    body {
-      background: var(--package-dark);
-      color: #f5f4f0;
-    }
-
-    .package-hero {
-      min-height: 390px;
-      display: flex;
-      align-items: center;
-      background:
+    /* Banner image for this package */
+    .package-hero { background:
         linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.35)),
-        url('car-polishing.png') center/cover no-repeat;
-      padding: 70px 20px;
-    }
-
-    .package-hero-inner {
-      width: min(1100px, 100%);
-      margin: auto;
-    }
-
-    .package-kicker {
-      color: var(--package-gold);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .package-hero h1 {
-      font-size: clamp(38px, 7vw, 66px);
-      margin: 14px 0 10px;
-      letter-spacing: 2px;
-    }
-
-    .package-hero p {
-      max-width: 620px;
-      line-height: 1.7;
-      color: #e0e0e0;
-    }
-
-    .price-panel {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-top: 24px;
-    }
-
-    .package-price {
-      color: var(--package-gold);
-      font-size: 30px;
-      font-weight: 800;
-    }
-
-    .price-note {
-      color: #c5c5c5;
-      font-size: 13px;
-    }
-
-    .package-detail {
-      padding-top: 55px;
-      padding-bottom: 65px;
-    }
-
-    .package-heading {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .package-heading h2 {
-      font-size: clamp(26px, 4vw, 36px);
-      margin-bottom: 10px;
-    }
-
-    .package-heading h2 span {
-      color: var(--package-gold);
-    }
-
-    .package-heading p {
-      color: #aaa;
-      line-height: 1.6;
-    }
-
-    .service-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .service-item {
-      overflow: hidden;
-      background: var(--package-panel);
-      border: 1px solid #303030;
-      border-radius: 10px;
-    }
-
-    .service-item img {
-      width: 100%;
-      height: 220px;
-      display: block;
-      object-fit: cover;
-    }
-
-    .service-copy {
-      padding: 20px;
-    }
-
-    .service-copy h3 {
-      color: var(--package-gold);
-      margin-bottom: 9px;
-      font-size: 20px;
-    }
-
-    .service-copy p {
-      color: #c4c4c4;
-      line-height: 1.7;
-      font-size: 14px;
-    }
-
-    .service-note {
-      color: #c9a45c !important;
-      font-size: 12px !important;
-      margin-top: 10px;
-      font-style: italic;
-    }
-
-    .package-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 38px;
-    }
-
-    .package-actions .btn {
-      min-width: 150px;
-      text-align: center;
-      padding: 12px 16px;
-      font-size: 13px;
-    }
-
-    .package-back {
-      display: block;
-      text-align: center;
-      margin-top: 25px;
-      color: var(--package-gold);
-      text-decoration: none;
-    }
-
-    .package-back:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 700px) {
-      .service-list {
-        grid-template-columns: 1fr;
-      }
-
-      .package-hero {
-        min-height: 340px;
-      }
-
-      .service-item img {
-        height: 210px;
-      }
-    }
-
-    @media (max-width: 400px) {
-      .package-actions {
-        gap: 8px;
-      }
-
-      .package-actions .btn {
-        min-width: 0;
-        flex: 1;
-        padding: 11px 8px;
-        font-size: 11px;
-      }
-    }
+        url('car-polishing.png') center/cover no-repeat; }
   </style>
 </head>
 
@@ -351,22 +170,14 @@
 
     <!-- BOOKING OPTIONS -->
     <div class="package-actions">
-
-      <a href="packages.html?package=ultimate" class="btn package-btn">
-        BOOK VIA PERKS →
-      </a>
-
-      <a
-        href="https://perkscarwashanddetailingllc.zohobookings.com/5017911000000058002/#/5017911000000058002"
-        class="btn zoho-btn package-btn"
-        target="_blank"
-        rel="noopener noreferrer">
-
+      <a href="#" class="btn package-btn book-online" data-service="The Ultimate Package">
         <i class="fa-solid fa-calendar-check"></i>
         BOOK ONLINE
-
       </a>
-
+      <a href="packages.html?package=ultimate" class="btn secondary package-btn">
+        <i class="fa-brands fa-whatsapp"></i>
+        BOOK VIA WHATSAPP
+      </a>
     </div>
 
 
@@ -442,7 +253,9 @@
 
  -->
 
-<script src="script.js"></script>
+<script src="script.js?v=4"></script>
+<script src="booking-links.js"></script>
+<script src="booking.js"></script>
 
 </body>
 </html>

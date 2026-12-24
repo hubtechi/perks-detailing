@@ -1211,36 +1211,58 @@ textarea:focus {
     margin-top: 25px;
 }
 
-.service-booking-option,
-.zoho-booking-option {
+.booking-dialog {
+    width: min(450px, 92%);
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow-y: auto;
+}
+
+.booking-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.booking-dialog [hidden] {
+    display: none !important;
+}
+
+.service-booking-options .btn {
     display: block;
     width: 100%;
     padding: 14px;
     text-align: center;
     text-decoration: none;
     border-radius: 8px;
-    font-weight: 700;
-    transition: 0.3s;
-}
-
-.service-booking-option {
-    background: var(--gold);
-    color: #17130a;
-}
-
-.service-booking-option:hover {
-    background: var(--gold2);
-}
-
-.zoho-booking-option {
     border: 1px solid var(--gold);
-    color: var(--gold);
-    background: transparent;
 }
 
-.zoho-booking-option:hover {
+.booking-primary {
     background: var(--gold);
     color: #17130a;
+}
+
+.service-booking-options .booking-secondary {
+    background: transparent;
+    color: var(--gold);
+}
+
+.category-list {
+    display: grid;
+    gap: 12px;
+}
+
+.category-list button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.booking-back {
+    background: transparent;
+    color: #ccc;
 }
 
 .service-booking-close {
@@ -1939,4 +1961,40 @@ textarea:focus {
     .form-layout {
         grid-template-columns: 1fr;
     }
+}
+
+
+/* EMAIL INQUIRY OPTION */
+.email-option {
+    background: #d9a441;
+    color: #111;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    text-decoration: none;
+}
+
+.email-option:hover {
+    background: #f0c36b;
+    color: #111;
+}
+
+/* Keep service booking button labels clearly readable on the gold background. */
+.service-book-link,
+.service-book-link:visited,
+.service-book-link:hover,
+.service-book-link:focus,
+.service-book-link:active {
+    color: #17130a !important;
+    -webkit-text-fill-color: #17130a !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+}
+
+.hero-content .btn.book-now {
+    font-size: 18px;
+    padding: 16px 48px;
 }
