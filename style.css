@@ -1261,6 +1261,7 @@ textarea:focus {
 }
 
 .booking-back {
+    margin-top: 15px;
     background: transparent;
     color: #ccc;
 }
