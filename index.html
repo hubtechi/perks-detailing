@@ -10,6 +10,19 @@
     <link rel="stylesheet" href="style.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Book Now and Explore dropdown on the homepage */
+        .hero-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin-top: 20px; }
+        .hero-actions .btn.book-now { margin: 0; font-size: 16px; padding: 14px 30px; }
+        .explore { position: relative; }
+        .explore summary { list-style: none; cursor: pointer; font-size: 16px; padding: 13px 28px; }
+        .explore summary::-webkit-details-marker { display: none; }
+        .explore-menu { position: absolute; bottom: calc(100% + 8px); left: 0; min-width: 190px; z-index: 20;
+                        background: #111; border: 1px solid var(--gold); border-radius: 12px; overflow: hidden; }
+        .explore-menu a { display: block; padding: 14px 18px; color: var(--gold); font-weight: 700; text-decoration: none; }
+        .explore-menu a:hover, .explore-menu a:focus { background: var(--gold); color: #17130a; }
+    </style>
+
 </head>
 
 <body>
@@ -85,19 +98,22 @@
 
     <br>
     </p>
-    <a class="btn book-now" href="#services">
-        Book Now
-    </a>
+    <div class="hero-actions">
 
-    <a class="btn secondary" href="#services">
-        Explore Our Services →
-    </a>
+        <a class="btn book-now" href="#services">
+            Book Now
+        </a>
 
-    <br>
+        <!-- EXPLORE DROPDOWN -->
+        <details class="explore">
+            <summary class="btn secondary">Explore ▴</summary>
+            <div class="explore-menu">
+                <a href="#services" onclick="this.closest('details').open = false">Our Services</a>
+                <a href="#packages" onclick="this.closest('details').open = false">Our Packages</a>
+            </div>
+        </details>
 
-    <a class="btn secondary" href="#packages">
-        Explore Our Packages →
-    </a>
+    </div>
 
 </div>
             
