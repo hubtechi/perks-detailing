@@ -8,9 +8,9 @@ const PERKS_BOOKING_LINKS = {
 
     /* ---------- INDIVIDUAL SERVICES (19) ---------- */
     "Premium Wash": {
-        "Sedan": "",
-        "SUV": "",
-        "Large SUV": ""
+        "Sedan": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000038065",
+        "SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000039075",
+        "Large SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000039119"
     },
     "Interior Detailing": {
         "Sedan": "",
