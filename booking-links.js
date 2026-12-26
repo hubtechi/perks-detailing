@@ -13,48 +13,48 @@ const PERKS_BOOKING_LINKS = {
         "Large SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000039119"
     },
     "Interior Detailing": {
-        "Sedan": "",
-        "SUV": "",
-        "Large SUV": ""
+        "Sedan": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000046002",
+        "SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000046064",
+        "Large SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000046148"
     },
     "Polishing": {
-        "Sedan": "",
-        "SUV": "",
-        "Large SUV": ""
+        "Sedan": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000046200",
+        "SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000046252",
+        "Large SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000046304"
     },
     "Ceramic Coating": {
-        "Sedan": "",
-        "SUV": "",
-        "Large SUV": ""
+        "Sedan": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000046356",
+        "SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000054002",
+        "Large SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000054050"
     },
     "Headlight Restoration": {
-        "All Vehicles": ""
+        "All Vehicles": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000067078"
     },
     "Engine Bay Cleaning": {
-        "Sedan": "",
-        "SUV": "",
-        "Large SUV": ""
+        "Sedan": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000095225",
+        "SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000095239",
+        "Large SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000095253"
     },
     "Leather Care": {
-        "Sedan": "",
-        "SUV": "",
-        "Large SUV": ""
+        "Sedan": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000095267",
+        "SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000095281",
+        "Large SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000095295"
     },
 
     /* ---------- PREMIUM PACKAGES (9) ---------- */
     "Signature Refresh Package": {
-        "Sedan": "",
-        "SUV": "",
-        "Large SUV": ""
+        "Sedan": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000058022",
+        "SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000059061",
+        "Large SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000059105"
     },
     "The Ultimate Package": {
-        "Sedan": "",
-        "SUV": "",
-        "Large SUV": ""
+        "Sedan": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000059170",
+        "SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000059212",
+        "Large SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000059258"
     },
     "The Luxury Package": {
-        "Sedan": "",
-        "SUV": "",
-        "Large SUV": ""
+        "Sedan": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000059336",
+        "SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000067002",
+        "Large SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000067038"
     }
 };
