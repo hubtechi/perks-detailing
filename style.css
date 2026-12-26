@@ -1999,3 +1999,10 @@ textarea:focus {
     font-size: 18px;
     padding: 16px 48px;
 }
+
+
+/* Explore links: land on the section heading, just below the sticky header */
+#services,
+#packages {
+    scroll-margin-top: 44px; /* 44 + 54px section padding = heading 16px under the 82px header */
+}
