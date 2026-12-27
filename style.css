@@ -2006,3 +2006,23 @@ textarea:focus {
 #packages {
     scroll-margin-top: 44px; /* 44 + 54px section padding = heading 16px under the 82px header */
 }
+
+/* Stop menu jumps just below the sticky header. */
+#about, #brands, #faq { scroll-margin-top: calc(var(--header-h, 100px) + 16px); }
+
+/* BACK TO TOP ARROW (above the Inquiries button) */
+.back-to-top {
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #111;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+}

@@ -131,34 +131,3 @@ document.addEventListener("DOMContentLoaded", function () {
     service.addEventListener("change", updateServiceInfo);
     updateServiceInfo();
 });
-
-// Offer only start times that finish by closing time (9:00 PM).
-document.addEventListener("DOMContentLoaded", function () {
-    const service = document.getElementById("service");
-    const category = document.getElementById("vehicleCategory");
-    const time = document.getElementById("time");
-    const hours = {
-        "Premium Wash": [0.75, 0.75, 0.75],
-        "Interior Detailing": [2, 3, 3],
-        "Polishing": [2, 3, 3],
-        "Ceramic Coating": [3, 3, 3],
-        "Headlight Restoration": [0.5, 0.5, 0.5],
-        "Engine Bay Cleaning": [0.5, 0.5, 0.5],
-        "Leather Care": [2 / 3, 1, 1]
-    };
-
-    function limitTimes() {
-        const index = Math.max(0, ["Sedan", "SUV", "Large SUV"].indexOf(category.value));
-        const duration = (hours[service.value] || [0])[index];
-        Array.from(time.options).slice(1).forEach(option => {
-            const [clock, half] = option.text.split(" ");
-            const start = (parseInt(clock, 10) % 12) + (half === "PM" ? 12 : 0);
-            option.disabled = start + duration > 21;
-        });
-        if (time.selectedOptions[0].disabled) time.value = "";
-    }
-
-    service.addEventListener("change", limitTimes);
-    category.addEventListener("change", limitTimes);
-    limitTimes();
-});

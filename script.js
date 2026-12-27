@@ -361,3 +361,13 @@ document.addEventListener("DOMContentLoaded", function() {
     initInquiryMenu();
 
 });
+
+// Keep menu jumps clear of the sticky header, whatever its height.
+(function () {
+    const header = document.querySelector("header");
+    if (!header) return;
+    const update = () => document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    window.addEventListener("resize", update);
+    window.addEventListener("load", update);
+    update();
+})();
