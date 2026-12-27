@@ -371,3 +371,14 @@ document.addEventListener("DOMContentLoaded", function() {
     window.addEventListener("load", update);
     update();
 })();
+
+// Show the back-to-top arrow from the bottom of the FAQ section downwards.
+(function () {
+    const arrow = document.querySelector(".back-to-top");
+    const faq = document.querySelector(".faq-section");
+    if (!arrow || !faq) return;
+    const update = () => arrow.classList.toggle("show", faq.getBoundingClientRect().bottom <= window.innerHeight);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+})();

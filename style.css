@@ -2026,3 +2026,7 @@ textarea:focus {
     font-weight: 700;
     text-decoration: none;
 }
+
+/* Arrow stays hidden until the visitor reaches the end of the FAQ. */
+.back-to-top { visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s; }
+.back-to-top.show { visibility: visible; opacity: 1; }
