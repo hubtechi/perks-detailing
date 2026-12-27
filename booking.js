@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
             <div class="service-booking-options" data-step="category">
                 <div class="category-list"></div>
-                <a class="btn booking-secondary category-whatsapp" target="_blank" rel="noopener noreferrer">INQUIRE ON WHATSAPP</a>
+                <a class="btn booking-secondary category-whatsapp" target="_blank" rel="noopener noreferrer">BOOK VIA WHATSAPP</a>
             </div>
             <div class="service-booking-options" data-step="type">
                 <a class="btn booking-primary" href="https://perkscarwashanddetailingllc.zohobookings.com/perkscarwashanddetailingllc" target="_blank" rel="noopener noreferrer">INDIVIDUAL SERVICES</a>
@@ -64,6 +64,14 @@ document.addEventListener("DOMContentLoaded", function () {
         showStep(next);
     }
 
+    // Booking request form with the chosen service or package already filled in.
+    function formLink(name) {
+        const pack = /signature|ultimate|luxury/i.exec(name);
+        return pack
+            ? "packages.html?package=" + pack[0].toLowerCase() + "#packageBookingForm"
+            : "services.html?service=" + encodeURIComponent(name) + "#bookingForm";
+    }
+
     function showCategories() {
         list.replaceChildren();
         let missing = false;
@@ -88,8 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (missing) text.textContent = "Greyed-out options are not yet available online. Please use WhatsApp.";
         if (!PERKS_BOOKING_LINKS[current]) text.textContent = "Contact us on WhatsApp to arrange this service.";
 
-        find(".category-whatsapp").href =
-            whatsappLink(`Hello PERKS, I would like to inquire about ${current}.`);
+        find(".category-whatsapp").href = formLink(current);
     }
 
     online.addEventListener("click", () => goTo("category"));
@@ -104,7 +111,7 @@ document.addEventListener("DOMContentLoaded", function () {
             previous = [];
 
             // Pass selected service to PERKS booking page.
-            whatsapp.href = "services.html?service=" + encodeURIComponent(current);
+            whatsapp.href = formLink(current);
 
             // Fleet Vehicle Care: show PERKS booking only.
             online.hidden = !PERKS_BOOKING_LINKS[current];
