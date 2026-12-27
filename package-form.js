@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // Show the price for the chosen package and vehicle category.
 document.addEventListener("DOMContentLoaded", function () {
     const prices = {
-        "Signature Refresh Package": { "Sedan": 349, "SUV": 449, "Large SUV": 549 },
+        "Signature Refresh Package": { "Sedan": 349, "SUV": 459, "Large SUV": 549 },
         "The Ultimate Package": { "Sedan": 699, "SUV": 849, "Large SUV": 999 },
         "The Luxury Package": { "Sedan": 999, "SUV": 1299, "Large SUV": 1499 }
     };
