@@ -22,11 +22,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 <a class="btn booking-secondary category-whatsapp" target="_blank" rel="noopener noreferrer">INQUIRE ON WHATSAPP</a>
             </div>
             <div class="service-booking-options" data-step="type">
-                <button type="button" class="btn booking-primary" data-type="services">SERVICES</button>
-                <button type="button" class="btn booking-primary" data-type="packages">PACKAGES</button>
-            </div>
-            <div class="service-booking-options" data-step="item">
-                <div class="category-list item-list"></div>
+                <a class="btn booking-primary" href="https://perkscarwashanddetailingllc.zohobookings.com/perkscarwashanddetailingllc" target="_blank" rel="noopener noreferrer">INDIVIDUAL SERVICES</a>
+                <a class="btn booking-primary" href="https://perkscarwashanddetailingllc.zohobookings.com/5017911000000058002" target="_blank" rel="noopener noreferrer">PREMIUM PACKAGES</a>
+                <a class="btn booking-secondary" href="https://wa.me/971586778562" target="_blank" rel="noopener noreferrer">BOOK VIA WHATSAPP</a>
             </div>
             <button type="button" class="booking-back">Back</button>
         </div>`;
@@ -37,8 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const text = find(".booking-choice-text");
     const online = find(".booking-primary");
     const whatsapp = find(".booking-secondary");
-    const list = find(".category-list:not(.item-list)");
-    const itemList = find(".item-list");
+    const list = find(".category-list");
     const back = find(".booking-back");
     let current = "";
     let previous = []; // steps the customer can go back to
@@ -46,7 +43,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const headings = {
         method: ["Book Your Service", "Choose your preferred booking method."],
         type: ["Book Now", "What would you like to book?"],
-        item: ["Make Your Choice", "Select one to continue."],
         category: ["Choose Your Vehicle", "Select your vehicle category to continue."]
     };
     let step = "";
@@ -66,25 +62,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function goTo(next) {
         previous.push(step);
         showStep(next);
-    }
-
-    function showItems(type) {
-        const names = Object.keys(PERKS_BOOKING_LINKS)
-            .filter(name => name.includes("Package") === (type === "packages"));
-        if (type === "services") names.push("Fleet Vehicle Care");
-
-        itemList.replaceChildren(...names.map(name => {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "btn booking-secondary";
-            button.textContent = name;
-            button.addEventListener("click", () => {
-                current = name;
-                goTo("category");
-            });
-            return button;
-        }));
-        goTo("item");
     }
 
     function showCategories() {
@@ -117,10 +94,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     online.addEventListener("click", () => goTo("category"));
 
-    modal.querySelectorAll("[data-type]").forEach(button => {
-        button.addEventListener("click", () => showItems(button.dataset.type));
-    });
-
     back.addEventListener("click", () => showStep(previous.pop()));
 
     triggers.forEach(link => {
@@ -136,7 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
             // Fleet Vehicle Care: show PERKS booking only.
             online.hidden = !PERKS_BOOKING_LINKS[current];
 
-            // Homepage asks Services or Packages; package pages go straight to the vehicle choice.
+            // Homepage asks Individual Services or Premium Packages; package pages go straight to the vehicle choice.
             if (isBookNow) showStep("type");
             else if (this.classList.contains("service-book-link")) showStep("method");
             else showStep("category");
