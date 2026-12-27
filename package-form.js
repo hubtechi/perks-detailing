@@ -27,6 +27,8 @@ document.addEventListener("DOMContentLoaded", function () {
             email: "Email Address",
             vehicle: "Vehicle Make and Model",
             package: "Selected Package",
+            vehicle_category: "Vehicle Category",
+            price: "Package Price",
             date: "Preferred Date",
             time: "Preferred Time",
             message: "Additional Details"
@@ -59,4 +61,27 @@ document.addEventListener("DOMContentLoaded", function () {
         luxury: "The Luxury Package"
     };
     if (names[key]) document.getElementById("package").value = names[key];
+});
+
+// Show the price for the chosen package and vehicle category.
+document.addEventListener("DOMContentLoaded", function () {
+    const prices = {
+        "Signature Refresh Package": { "Sedan": 349, "SUV": 449, "Large SUV": 549 },
+        "The Ultimate Package": { "Sedan": 699, "SUV": 849, "Large SUV": 999 },
+        "The Luxury Package": { "Sedan": 999, "SUV": 1299, "Large SUV": 1499 }
+    };
+    const form = document.getElementById("packageBookingForm");
+    const packageSelect = document.getElementById("package");
+    const category = document.getElementById("category");
+    const price = document.getElementById("price");
+
+    function showPrice() {
+        const amount = (prices[packageSelect.value] || {})[category.value];
+        price.value = amount ? "AED " + amount.toLocaleString("en-US") : "";
+    }
+
+    packageSelect.addEventListener("change", showPrice);
+    category.addEventListener("change", showPrice);
+    form.addEventListener("reset", function () { setTimeout(showPrice, 0); });
+    showPrice();
 });

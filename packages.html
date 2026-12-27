@@ -97,6 +97,21 @@
                     </select>
                 </div>
 
+                <div class="field full">
+                    <label for="category">Vehicle Category *</label>
+                    <select id="category" name="vehicle_category" required>
+                        <option value="">Choose your vehicle category</option>
+                        <option>Sedan</option>
+                        <option>SUV</option>
+                        <option>Large SUV</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="price">Package Price</label>
+                    <input id="price" name="price" readonly placeholder="Select a package and vehicle category">
+                </div>
+
                 <div class="field">
                     <label for="date">Preferred Date *</label>
                     <input id="date" name="date" type="date" required>
@@ -187,7 +202,7 @@
 </footer>
 
 <script src="script.js?v=4"></script>
-<script src="package-form.js"></script>
+<script src="package-form.js?v=2"></script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 
 </body>
