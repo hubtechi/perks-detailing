@@ -18,6 +18,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const PERKS_WHATSAPP = "971586778562";
 
     whatsappButton.addEventListener("click", function () {
+        const email = bookingForm.elements.email;
+        email.required = false; // optional for WhatsApp
         if (!bookingForm.reportValidity()) return;
 
         const data = new FormData(bookingForm);
@@ -35,6 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
             service: "Service Required",
             date: "Preferred Date",
             time: "Preferred Time",
+            location: "Service Location",
             message: "Additional Details"
         };
 
@@ -94,6 +97,9 @@ document.addEventListener("DOMContentLoaded", function () {
             "SUV": "30 minutes — AED 180",
             "Large SUV": "30 minutes — AED 220"
         },
+        "Signature Refresh Package": { "Sedan": "AED 349", "SUV": "AED 459", "Large SUV": "AED 549" },
+        "The Ultimate Package": { "Sedan": "AED 699", "SUV": "AED 849", "Large SUV": "AED 999" },
+        "The Luxury Package": { "Sedan": "AED 999", "SUV": "AED 1,299", "Large SUV": "AED 1,499" },
         "Leather Care": {
             "Sedan": "40 minutes — AED 179",
             "SUV": "60 minutes — AED 229",
@@ -102,6 +108,7 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     function updateServiceInfo() {
+        infoText.textContent = ""; // never carry an old price into a message
         const selectedCategory = category.value;
         const selectedService = service.value;
 
@@ -130,4 +137,19 @@ document.addEventListener("DOMContentLoaded", function () {
     category.addEventListener("change", updateServiceInfo);
     service.addEventListener("change", updateServiceInfo);
     updateServiceInfo();
+});
+
+// Email address is required only for email submissions.
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("sendBookingWhatsApp")?.form;
+    form?.querySelector('[type="submit"]').addEventListener("click", function () {
+        form.elements.email.required = true;
+    });
+});
+
+// No past dates.
+document.addEventListener("DOMContentLoaded", function () {
+    const d = new Date();
+    document.getElementById("date").min =
+        new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
 });

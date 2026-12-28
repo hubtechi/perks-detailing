@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Book an Appointment | PERKS</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -76,8 +76,8 @@
                 </div>
 
                 <div class="field">
-                    <label for="email">Email address *</label>
-                    <input id="email" name="email" required type="email" placeholder="you@example.com">
+                    <label for="email">Email address (required for email requests only)</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com">
                 </div>
 
                 <div class="field">
@@ -96,7 +96,7 @@
                 </div>
 
                 <div class="field">
-                    <label for="service">Service required *</label>
+                    <label for="service">Service or package *</label>
                     <select id="service" name="service" required>
                         <option value="">Choose a service</option>
                         <option>Premium Wash</option>
@@ -109,11 +109,20 @@
                         <option>Leather Care</option>
                         <option>Fleet Vehicle Care</option>
                         <option>Multiple Services</option>
+                        <option>Signature Refresh Package</option>
+                        <option>The Ultimate Package</option>
+                        <option>The Luxury Package</option>
+
                     </select>
                 </div>
 
                 <div class="field full" id="serviceInfo" style="display:none;">
                     <div class="notice" id="servicePriceInfo"></div>
+                </div>
+
+                <div class="field full">
+                    <label for="location">Service location *</label>
+                    <input id="location" name="location" required placeholder="Area, building and parking details">
                 </div>
 
                 <div class="field">
@@ -159,10 +168,12 @@
 <span>I agree to PERKS using my details to handle this request, as set out in the <a href="privacy.html" target="_blank" style="color:var(--gold)">Privacy Policy</a>.</span>
 </label>
 
+<p class="hint">Send by <b>email</b> (complete the verification below) or by <b>WhatsApp</b> (opens a completed message for you to send).</p>
+
 <!-- HCAPTCHA VERIFICATION -->
 <div class="h-captcha" data-captcha="true"></div>
 
-<button type="submit">BOOK VIA EMAIL →</button>
+<button type="submit">SEND REQUEST BY EMAIL</button>
 
 
             <button type="button"
@@ -170,7 +181,7 @@
                     id="sendBookingWhatsApp"
                     style="margin-top:12px">
                 <i class="fa-brands fa-whatsapp"></i>
-                BOOK VIA WHATSAPP
+                SEND REQUEST VIA WHATSAPP
             </button>
 
             <div class="success" id="bookingStatus" role="status"></div>
@@ -200,8 +211,8 @@
     </div>
 </footer>
 
-<script src="script.js?v=6"></script>
-<script src="booking-form.js?v=3"></script>
+<script src="script.js?v=7"></script>
+<script src="booking-form.js?v=4"></script>
 
 <script src="https://web3forms.com/client/script.js" async defer></script>
 

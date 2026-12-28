@@ -13,6 +13,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // WhatsApp booking remains separate from email form submission.
     whatsappButton.addEventListener("click", function () {
+        const email = bookingForm.elements.email;
+        email.required = false; // optional for WhatsApp
         if (!bookingForm.reportValidity()) return;
 
         const data = new FormData(bookingForm);
@@ -31,6 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
             price: "Package Price",
             date: "Preferred Date",
             time: "Preferred Time",
+            location: "Service Location",
             message: "Additional Details"
         };
 
@@ -84,4 +87,12 @@ document.addEventListener("DOMContentLoaded", function () {
     category.addEventListener("change", showPrice);
     form.addEventListener("reset", function () { setTimeout(showPrice, 0); });
     showPrice();
+});
+
+// Email address is required only for email submissions.
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("sendPackageWhatsApp")?.form;
+    form?.querySelector('[type="submit"]').addEventListener("click", function () {
+        form.elements.email.required = true;
+    });
 });

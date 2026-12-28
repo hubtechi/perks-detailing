@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fleet Quotation | PERKS</title>
+    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container nav">
+        <a class="brand" href="index.html">
+            <img src="perks-logo.png" alt="PERKS Car Wash and Detailing LLC">
+        </a>
+        <button class="menu" onclick="navToggle()" aria-label="Open menu">☰</button>
+        <nav class="navlinks">
+            <a href="index.html">Home</a>
+            <a href="services.html">Explore Services / Book</a>
+            <a href="quotation.html">Prices & Quotation</a>
+            <a href="index.html#about">About Us</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="page-hero">
+    <div class="container">
+        <div class="eyebrow">PERKS Fleet Care</div>
+        <h1>Fleet <span class="gold">Quotation</span></h1>
+        <p>Tell us about your fleet and PERKS will prepare a customised quotation.</p>
+    </div>
+</section>
+
+<main class="section container">
+    <div class="form-layout">
+
+        <form class="panel"
+              id="fleetForm"
+              action="https://api.web3forms.com/submit"
+              method="POST">
+
+            <!-- WEB3FORMS CONFIGURATION: paste the same access key used on the other pages -->
+            <input type="hidden" name="access_key"
+                   value="97cb81c2-e377-434b-a5ae-1a9b8758aaf3">
+
+            <input type="hidden" name="subject"
+                   value="PERKS - New Fleet Quotation Request">
+
+            <input type="hidden" name="from_name"
+                   value="PERKS Car Wash & Detailing">
+
+            <input type="hidden" name="redirect"
+                   value="https://www.perkscarwash.ae/thank-you.html">
+
+            <!-- SPAM PROTECTION -->
+            <input type="checkbox" name="botcheck"
+                   class="hidden" style="display:none">
+
+            <input type="hidden" name="Request Type"
+                   value="Fleet Quotation">
+
+            <h2>Fleet Details</h2>
+
+            <div class="field-grid">
+<div class="field"><label for="company">Company name *</label><input id="company" name="Company Name" type="text" required></div>
+<div class="field"><label for="contact">Contact person *</label><input id="contact" name="name" type="text" required></div>
+<div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" required></div>
+<div class="field"><label for="email">Business email (required for email requests only)</label><input id="email" name="email" type="email"></div>
+<div class="field"><label for="count">Number of vehicles *</label><input id="count" name="Number of Vehicles" type="number" min="1" required></div>
+<div class="field"><label for="types">Vehicle types *</label><input id="types" name="Vehicle Types" type="text" required></div>
+<div class="field full"><label for="location">Fleet location *</label><input id="location" name="Fleet Location" type="text" required></div>
+<div class="field full"><label for="services">Required services *</label><textarea id="services" name="Required Services" required></textarea></div>
+<div class="field"><label for="frequency">Preferred service frequency *</label><select id="frequency" name="Service Frequency" required><option value="">Choose frequency</option><option>One-off</option><option>Weekly</option><option>Fortnightly</option><option>Monthly</option><option>To be discussed</option></select></div>
+<div class="field"><label for="date">Preferred commencement date *</label><input id="date" name="Commencement Date" type="date" required></div>
+<div class="field full"><label for="message">Additional requirements</label><textarea id="message" name="message"></textarea></div>
+</div>
+
+            <div class="notice">
+                Fleet pricing is subject to a customised quotation from PERKS. This request does not confirm a booking.
+            </div>
+
+            
+<label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0">
+<input type="checkbox" name="privacy_consent" required style="width:auto;margin-top:4px">
+<span>I agree to PERKS using my details to handle this request, as set out in the <a href="privacy.html" target="_blank" style="color:var(--gold)">Privacy Policy</a>.</span>
+</label>
+
+<p class="hint">Send by <b>email</b> (complete the verification below) or by <b>WhatsApp</b> (opens a completed message for you to send).</p>
+
+<!-- HCAPTCHA VERIFICATION -->
+<div class="h-captcha" data-captcha="true"></div>
+
+<button type="submit">SEND REQUEST BY EMAIL</button>
+
+
+            <button type="button"
+                    class="btn secondary"
+                    id="sendFleetWhatsApp"
+                    style="margin-top:12px">
+                <i class="fa-brands fa-whatsapp"></i>
+                SEND REQUEST VIA WHATSAPP
+            </button>
+
+            <div class="success" id="fleetStatus" role="status"></div>
+        </form>
+
+        <aside class="panel">
+<h2>What happens next?</h2>
+<ul class="checks"><li>We receive your fleet request.</li><li>We review your vehicles and requirements.</li><li>We send you a customised quotation.</li></ul>
+</aside>
+
+    </div>
+</main>
+
+<footer id="contact">
+    <div class="container footer-row">
+        <span>© 2026 PERKS Car Wash and Detailing L.L.C. All rights reserved.</span>
+        <span>Premium car care • Dubai, UAE</span>
+        <span>Drive Clean. Drive Fresh. Drive PERKS.</span>
+        <span><a href="privacy.html">Privacy Policy</a> | <a href="cookies.html">Cookie Policy</a></span>
+    </div>
+</footer>
+
+<script src="script.js?v=7"></script>
+<script src="fleet-form.js"></script>
+
+<script src="https://web3forms.com/client/script.js" async defer></script>
+
+</body>
+</html>

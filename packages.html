@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Book a Package | PERKS Car Wash & Detailing</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -78,8 +78,8 @@
                 </div>
 
                 <div class="field">
-                    <label for="email">Email Address *</label>
-                    <input id="email" name="email" type="email" required placeholder="you@example.com">
+                    <label for="email">Email address (required for email requests only)</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com">
                 </div>
 
                 <div class="field">
@@ -110,6 +110,11 @@
                 <div class="field full">
                     <label for="price">Package Price</label>
                     <input id="price" name="price" readonly placeholder="Select a package and vehicle category">
+                </div>
+
+                <div class="field full">
+                    <label for="location">Service location *</label>
+                    <input id="location" name="location" required placeholder="Area, building and parking details">
                 </div>
 
                 <div class="field">
@@ -156,17 +161,19 @@
 <span>I agree to PERKS using my details to handle this request, as set out in the <a href="privacy.html" target="_blank" style="color:var(--gold)">Privacy Policy</a>.</span>
 </label>
 
+<p class="hint">Send by <b>email</b> (complete the verification below) or by <b>WhatsApp</b> (opens a completed message for you to send).</p>
+
 <!-- HCAPTCHA VERIFICATION -->
 <div class="h-captcha" data-captcha="true"></div>
 
-            <button type="submit">Send Package Booking Request →</button>
+            <button type="submit">Send Request by Email</button>
 
             <button type="button"
                     class="btn secondary"
                     id="sendPackageWhatsApp"
                     style="margin-top:12px">
                 <i class="fa-brands fa-whatsapp"></i>
-                Send Booking through WhatsApp
+                Send Request via WhatsApp
             </button>
 
             <div class="success" id="packageBookingStatus" role="status"></div>
@@ -178,7 +185,7 @@
             <ul class="checks">
                 <li><strong>Signature Refresh Package</strong><br>Essential Vehicle Care</li>
                 <li><strong>The Ultimate Package</strong><br>Enhanced Vehicle Care</li>
-                <li><strong>The Luxury Package</strong><br>Ultimate Vehicle Protection</li>
+                <li><strong>The Luxury Package</strong><br>Complete Vehicle Care &amp; Enhancement</li>
             </ul>
 
             <br>
@@ -203,8 +210,8 @@
     </div>
 </footer>
 
-<script src="script.js?v=6"></script>
-<script src="package-form.js?v=2"></script>
+<script src="script.js?v=7"></script>
+<script src="package-form.js?v=3"></script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 
 </body>

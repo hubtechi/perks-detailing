@@ -199,6 +199,9 @@ function initQuotation() {
 
     update();
 
+    // Keep the raw checkbox prices out of the email (itemised list and total remain).
+    form.addEventListener("formdata", e => e.formData.delete("service"));
+
 
     /* Print / Save PDF */
 
@@ -381,4 +384,28 @@ document.addEventListener("DOMContentLoaded", function() {
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
+})();
+
+// Mobile only: close the menu, then land with the heading just below the header.
+(function () {
+    const mobile = window.matchMedia("(max-width: 850px)");
+    function jump(hash) {
+        const target = hash && document.querySelector(hash);
+        if (!target) return;
+        const heading = target.matches("h2") ? target : target.querySelector("h2, .section-label") || target;
+        const header = document.querySelector("header");
+        window.scrollTo({ top: heading.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 16, behavior: "smooth" });
+    }
+    document.querySelectorAll(".navlinks a, .explore-menu a").forEach(link => {
+        link.addEventListener("click", function (e) {
+            if (!mobile.matches) return;
+            document.querySelector(".navlinks")?.classList.remove("open");
+            if (link.pathname === location.pathname && link.hash) {
+                e.preventDefault();
+                history.pushState(null, "", link.hash);
+                requestAnimationFrame(() => jump(link.hash));
+            }
+        });
+    });
+    window.addEventListener("load", () => { if (mobile.matches && location.hash) setTimeout(() => jump(location.hash), 100); });
 })();

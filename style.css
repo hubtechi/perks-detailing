@@ -2030,3 +2030,30 @@ textarea:focus {
 /* Arrow stays hidden until the visitor reaches the end of the FAQ. */
 .back-to-top { visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s; }
 .back-to-top.show { visibility: visible; opacity: 1; }
+
+/* Date field stays inside the form on iPhone */
+.field { min-width: 0; }
+input[type="date"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 48px; box-sizing: border-box; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+
+/* Aligned service and package cards */
+.package-grid { align-items: stretch; }
+.package-grid .package-card { display: flex; flex-direction: column; height: auto; }
+.package-grid .package-card > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.package-grid .package-content { display: flex; flex-direction: column; flex: 1; padding-bottom: 24px; }
+.package-grid .package-content .package-btn { margin-top: auto; }
+.services-grid .package-content h3 { min-height: 2.6em; margin-top: 0; }
+.services-grid .package-content p { margin: 0 0 18px; }
+@media (min-width: 901px) {
+    .services-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .services-grid .service-card { grid-column: span 2; }
+    .services-grid .service-card:nth-of-type(7) { grid-column: 2 / span 2; }
+}
+
+/* Eight brands: even rows */
+.brands-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 700px) { .brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Keep footer links clear of the floating Inquiries button */
+@media (min-width: 769px) { #contact { padding-bottom: 100px; } }
+.services-grid .service-card > img { height: auto !important; max-height: none !important; aspect-ratio: 4 / 3 !important; object-fit: cover !important; }
