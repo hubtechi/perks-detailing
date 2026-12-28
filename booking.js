@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="service-booking-options" data-step="type">
                 <a class="btn booking-primary" href="https://perkscarwashanddetailingllc.zohobookings.com/perkscarwashanddetailingllc" target="_blank" rel="noopener noreferrer">INDIVIDUAL SERVICES</a>
                 <a class="btn booking-primary" href="https://perkscarwashanddetailingllc.zohobookings.com/5017911000000058002" target="_blank" rel="noopener noreferrer">PREMIUM PACKAGES</a>
-                <a class="btn booking-secondary" href="https://wa.me/971586778562" target="_blank" rel="noopener noreferrer">BOOK VIA WHATSAPP</a>
+                <a class="btn booking-secondary" href="https://wa.me/971586778562?text=Hello%20PERKS%2C%20I%20would%20like%20to%20book%20a%20mobile%20car%20detailing%20appointment.%0A%0AName%3A%0AService%20or%20package%3A%0AVehicle%20category%20%28Sedan%20%2F%20SUV%20%2F%20Large%20SUV%29%3A%0AVehicle%20make%20and%20model%3A%0ALocation%3A%0APreferred%20date%20and%20time%3A" target="_blank" rel="noopener noreferrer">BOOK VIA WHATSAPP</a>
             </div>
             <button type="button" class="booking-back">Back</button>
         </div>`;
