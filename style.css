@@ -2096,8 +2096,11 @@ footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 
 /* Fleet Quotation: equal heights for all single-line fields */
 #fleetForm .field input,
-#fleetForm .field select { height: 48px; min-height: 48px; line-height: 22px; }
-#fleetForm .field select {
+#fleetForm .field select,
+#quoteForm .field input,
+#quoteForm .field select { height: 48px; min-height: 48px; line-height: 22px; }
+#fleetForm .field select,
+#quoteForm .field select {
     -webkit-appearance: none;
     appearance: none;
     padding-right: 36px;
@@ -2106,3 +2109,6 @@ footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 521px) {
     #fleetForm .field-grid .field { justify-content: flex-end; }
 }
+
+.price-list[hidden],
+.price-item[hidden] { display: none; }

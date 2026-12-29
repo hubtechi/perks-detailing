@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quotation | PERKS</title><link rel="stylesheet" href="style.css?v=8"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quotation | PERKS</title><link rel="stylesheet" href="style.css?v=9"></head><body>
 <header><div class="container nav">
 <a class="brand" href="index.html"><img src="perks-logo.png" alt="PERKS Car Wash and Detailing LLC"></a>
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -45,22 +45,24 @@
 
     <input type="hidden" name="Quotation Total"
            id="emailTotal"><div class="form-layout"><section class="panel"><h2>Customer & Vehicle Details</h2>
-<div class="field"><label for="qname">Full name *</label><input id="qname" name="name" required placeholder="Your full name"></div>
-<div class="field"><label for="qphone">Phone number *</label><input id="qphone" name="phone" required type="tel" placeholder="+971..."></div>
-<div class="field"><label for="qemail">Email address</label><input id="qemail" name="email" type="email" placeholder="you@example.com"></div>
-<div class="field"><label for="qvehicle">Vehicle make and model</label><input id="qvehicle" name="vehicle" placeholder="e.g. Mercedes-Benz GLE"></div>
-<div class="field"><label for="qnotes">Additional notes</label><textarea id="qnotes" name="notes" placeholder="Any special requirements?"></textarea></div>
+<div class="field"><label for="qname">Full name *</label><input id="qname" name="Full Name" required placeholder="Your full name"></div>
+<div class="field"><label for="qphone">Phone number *</label><input id="qphone" name="Phone Number" required type="tel" placeholder="+971..."></div>
+<div class="field"><label for="qemail">Email address (required for email requests only)</label><input id="qemail" name="Email Address" type="email" placeholder="you@example.com"></div>
+<div class="field"><label for="qcategory">Vehicle category *</label><select id="qcategory" name="Vehicle Category" required><option value="">Choose category</option><option>Sedan</option><option>SUV</option><option>Large SUV</option></select></div>
+<div class="field"><label for="qvehicle">Vehicle make and model</label><input id="qvehicle" name="Vehicle Make & Model" placeholder="e.g. Mercedes-Benz GLE"></div>
+<div class="field"><label for="qlocation">Service location *</label><input id="qlocation" name="Service Location" required placeholder="Area, building or street"></div>
+<div class="field"><label for="qnotes">Additional notes</label><textarea id="qnotes" name="Additional Notes" placeholder="Any special requirements?"></textarea></div>
 <h2 style="margin-top:25px">Select Services</h2>
 
 <p class="hint">
-    Select the services you need. Prices and durations are displayed
-    for each vehicle category.
+    Choose a vehicle category above to see the prices and durations
+    for your vehicle.
 </p>
 
 <div class="price-list">
 
     <!-- PREMIUM WASH -->
-    <label class="price-item">
+    <label class="price-item" data-category="Sedan">
         <span>
             <input type="checkbox" name="service"
                    value="100" data-name="Premium Wash - Sedan"
@@ -71,7 +73,7 @@
         <b class="price">AED 100</b>
     </label>
 
-    <label class="price-item">
+    <label class="price-item" data-category="SUV">
         <span>
             <input type="checkbox" name="service"
                    value="130" data-name="Premium Wash - SUV"
@@ -82,7 +84,7 @@
         <b class="price">AED 130</b>
     </label>
 
-    <label class="price-item">
+    <label class="price-item" data-category="Large SUV">
         <span>
             <input type="checkbox" name="service"
                    value="160" data-name="Premium Wash - Large SUV"
@@ -94,7 +96,7 @@
     </label>
 
     <!-- INTERIOR DETAILING -->
-    <label class="price-item">
+    <label class="price-item" data-category="Sedan">
         <span>
             <input type="checkbox" name="service"
                    value="299" data-name="Interior Detailing - Sedan"
@@ -105,7 +107,7 @@
         <b class="price">AED 299</b>
     </label>
 
-    <label class="price-item">
+    <label class="price-item" data-category="SUV">
         <span>
             <input type="checkbox" name="service"
                    value="399" data-name="Interior Detailing - SUV"
@@ -116,7 +118,7 @@
         <b class="price">AED 399</b>
     </label>
 
-    <label class="price-item">
+    <label class="price-item" data-category="Large SUV">
         <span>
             <input type="checkbox" name="service"
                    value="499" data-name="Interior Detailing - Large SUV"
@@ -128,7 +130,7 @@
     </label>
 
     <!-- POLISHING -->
-    <label class="price-item">
+    <label class="price-item" data-category="Sedan">
         <span>
             <input type="checkbox" name="service"
                    value="449" data-name="Polishing - Sedan"
@@ -139,7 +141,7 @@
         <b class="price">AED 449</b>
     </label>
 
-    <label class="price-item">
+    <label class="price-item" data-category="SUV">
         <span>
             <input type="checkbox" name="service"
                    value="599" data-name="Polishing - SUV"
@@ -150,7 +152,7 @@
         <b class="price">AED 599</b>
     </label>
 
-    <label class="price-item">
+    <label class="price-item" data-category="Large SUV">
         <span>
             <input type="checkbox" name="service"
                    value="749" data-name="Polishing - Large SUV"
@@ -162,7 +164,7 @@
     </label>
 
     <!-- CERAMIC COATING -->
-    <label class="price-item">
+    <label class="price-item" data-category="Sedan">
         <span>
             <input type="checkbox" name="service"
                    value="900" data-name="Ceramic Coating - Sedan"
@@ -173,7 +175,7 @@
         <b class="price">AED 900</b>
     </label>
 
-    <label class="price-item">
+    <label class="price-item" data-category="SUV">
         <span>
             <input type="checkbox" name="service"
                    value="1200" data-name="Ceramic Coating - SUV"
@@ -184,7 +186,7 @@
         <b class="price">AED 1,200</b>
     </label>
 
-    <label class="price-item">
+    <label class="price-item" data-category="Large SUV">
         <span>
             <input type="checkbox" name="service"
                    value="1500" data-name="Ceramic Coating - Large SUV"
@@ -195,35 +197,35 @@
         <b class="price">AED 1,500</b>
     </label>
       
-<!-- ENGINE BAY CLEANING -->
-<label class="price-item">
+<!-- ENGINE BAY DETAILING -->
+<label class="price-item" data-category="Sedan">
     <span>
         <input type="checkbox" name="service"
-               value="150" data-name="Engine Bay Cleaning - Sedan"
+               value="150" data-name="Engine Bay Detailing - Sedan"
                data-duration="30 mins">
-        Engine Bay Cleaning - Sedan
+        Engine Bay Detailing - Sedan
         <small>30 mins</small>
     </span>
     <b class="price">AED 150</b>
 </label>
 
-<label class="price-item">
+<label class="price-item" data-category="SUV">
     <span>
         <input type="checkbox" name="service"
-               value="180" data-name="Engine Bay Cleaning - SUV"
+               value="180" data-name="Engine Bay Detailing - SUV"
                data-duration="30 mins">
-        Engine Bay Cleaning - SUV
+        Engine Bay Detailing - SUV
         <small>30 mins</small>
     </span>
     <b class="price">AED 180</b>
 </label>
 
-<label class="price-item">
+<label class="price-item" data-category="Large SUV">
     <span>
         <input type="checkbox" name="service"
-               value="220" data-name="Engine Bay Cleaning - Large SUV"
+               value="220" data-name="Engine Bay Detailing - Large SUV"
                data-duration="30 mins">
-        Engine Bay Cleaning - Large SUV
+        Engine Bay Detailing - Large SUV
         <small>30 mins</small>
     </span>
     <b class="price">AED 220</b>
@@ -232,7 +234,7 @@
       
 <!-- LEATHER TREATMENT -->
 
-<label class="price-item">
+<label class="price-item" data-category="Sedan">
     <span>
         <input type="checkbox" name="service"
                value="179"
@@ -244,7 +246,7 @@
     <b class="price">AED 179</b>
 </label>
 
-<label class="price-item">
+<label class="price-item" data-category="SUV">
     <span>
         <input type="checkbox" name="service"
                value="229"
@@ -256,7 +258,7 @@
     <b class="price">AED 229</b>
 </label>
 
-<label class="price-item">
+<label class="price-item" data-category="Large SUV">
     <span>
         <input type="checkbox" name="service"
                value="279"
@@ -288,7 +290,7 @@
 
       
 <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0">
-<input type="checkbox" name="privacy_consent" required style="width:auto;margin-top:4px">
+<input type="checkbox" name="Privacy Consent" value="Agreed" required style="width:auto;margin-top:4px">
 <span>I agree to PERKS using my details to handle this request, as set out in the <a href="privacy.html" target="_blank" style="color:var(--gold)">Privacy Policy</a>.</span>
 </label>
 
@@ -343,7 +345,7 @@
 
   -->
   
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
       
 <script src="https://web3forms.com/client/script.js" async defer></script>
 

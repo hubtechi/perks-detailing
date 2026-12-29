@@ -30,7 +30,7 @@ const PERKS_BOOKING_LINKS = {
     "Headlight Restoration": {
         "All Vehicles": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000067078"
     },
-    "Engine Bay Cleaning": {
+    "Engine Bay Detailing": {
         "Sedan": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000095225",
         "SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000095239",
         "Large SUV": "https://perkscarwashanddetailingllc.zohobookings.com/5017911000000095253"

@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "Headlight Restoration": {
             "all": "30 mins — AED 180"
         },
-        "Engine Bay Cleaning": {
+        "Engine Bay Detailing": {
             "Sedan": "30 minutes — AED 150",
             "SUV": "30 minutes — AED 180",
             "Large SUV": "30 minutes — AED 220"

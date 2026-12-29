@@ -191,16 +191,46 @@ function initQuotation() {
     }
 
 
+    /* Show only the services for the chosen vehicle category */
+
+    const category = form.querySelector("#qcategory");
+    const priceList = form.querySelector(".price-list");
+
+    function filterServices() {
+        priceList.hidden = !category.value;
+
+        priceList.querySelectorAll(".price-item").forEach(item => {
+            // Items without a category (Headlight Restoration) suit every vehicle.
+            item.hidden = !!item.dataset.category && item.dataset.category !== category.value;
+            if (item.hidden) item.querySelector("input").checked = false;
+        });
+
+        update();
+    }
+
+    category.addEventListener("change", filterServices);
+    // Re-apply if the browser restores the form after Back.
+    window.addEventListener("pageshow", filterServices);
+
+    const email = form.querySelector("#qemail");
+    form.querySelector("#sendQuoteEmail")
+        .addEventListener("click", () => email.required = true);
+
+
     /* Update quotation when services are selected */
 
     form.querySelectorAll('input[name="service"]').forEach(input => {
         input.addEventListener("change", update);
     });
 
-    update();
+    filterServices();
 
     // Keep the raw checkbox prices out of the email (itemised list and total remain).
-    form.addEventListener("formdata", e => e.formData.delete("service"));
+    form.addEventListener("formdata", e => {
+        e.formData.delete("service");
+        // Web3Forms needs "replyto" because the email field has a readable label.
+        if (email.value) e.formData.set("replyto", email.value);
+    });
 
 
     /* Print / Save PDF */
@@ -244,6 +274,7 @@ function initQuotation() {
         quoteWhatsApp.addEventListener("click", function(e) {
             e.preventDefault();
 
+            email.required = false;
             if (!form.reportValidity()) return;
 
             const d = Object.fromEntries(
@@ -271,10 +302,12 @@ function initQuotation() {
 *NEW QUOTATION REQUEST*
 
 *Customer Details*
-Name: ${d.name || "N/A"}
-Phone: ${d.phone || "N/A"}
-Email: ${d.email || "N/A"}
-Vehicle: ${d.vehicle || "N/A"}
+Full Name: ${d["Full Name"] || "N/A"}
+Phone Number: ${d["Phone Number"] || "N/A"}
+Email Address: ${d["Email Address"] || "N/A"}
+Vehicle Category: ${d["Vehicle Category"]}
+Vehicle Make & Model: ${d["Vehicle Make & Model"] || "N/A"}
+Service Location: ${d["Service Location"]}
 
 *Selected Services*
 ${lines}
@@ -282,7 +315,7 @@ ${lines}
 *TOTAL: AED ${money(total)}*
 
 Additional Notes:
-${d.notes || "N/A"}
+${d["Additional Notes"] || "N/A"}
 
 Thank you for choosing PERKS!
 Drive Clean. Drive Fresh. Drive PERKS.`;
