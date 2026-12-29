@@ -2086,3 +2086,10 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
         color: #17130a;
     }
 }
+
+/* Brand logos: equal proportions, never stretched */
+.brand-logo { display: block; width: 100%; max-width: 130px; height: 48px; margin: 0 auto; object-fit: contain; }
+.brand-disclaimer { max-width: 620px; margin: 22px auto 0; text-align: center; font-size: 12px; line-height: 1.6; color: #b5b5b5; }
+
+/* Keep the floating Inquiries button clear of the footer policy links */
+footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
