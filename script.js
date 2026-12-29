@@ -386,26 +386,63 @@ document.addEventListener("DOMContentLoaded", function() {
     update();
 })();
 
-// Mobile only: close the menu, then land with the heading just below the header.
+// Mobile only: compact menu that closes on selection and lands on the section heading.
 (function () {
     const mobile = window.matchMedia("(max-width: 850px)");
-    function jump(hash) {
-        const target = hash && document.querySelector(hash);
-        if (!target) return;
-        const heading = target.matches("h2") ? target : target.querySelector("h2, .section-label") || target;
-        const header = document.querySelector("header");
-        window.scrollTo({ top: heading.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 16, behavior: "smooth" });
+    const nav = document.querySelector(".navlinks");
+    const button = document.querySelector(".menu");
+    let timers = [];
+
+    const page = path => path.replace(/index\.html$/, "");
+    const close = () => nav?.classList.remove("open");
+    const cancel = () => { timers.forEach(clearTimeout); timers = []; };
+
+    function mark() {
+        nav?.querySelectorAll("a").forEach(a =>
+            a.classList.toggle("selected", page(a.pathname) === page(location.pathname) && a.hash === location.hash));
     }
+
+    function jump(hash) {
+        const target = hash && document.getElementById(hash.slice(1));
+        if (!target) return;
+        const heading = target.matches("h2") ? target : target.querySelector(".section-label, h2") || target;
+        const header = document.querySelector("header");
+        const go = behavior => window.scrollTo({
+            top: heading.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 16,
+            behavior
+        });
+        cancel();
+        go("smooth");
+        // Images loading late can move the heading, so correct the position afterwards.
+        timers = [700, 1500].map(ms => setTimeout(() => go("instant"), ms));
+    }
+
+    // Never pull the page back once the customer starts scrolling.
+    ["touchstart", "wheel", "keydown"].forEach(type => window.addEventListener(type, cancel, { passive: true }));
+
     document.querySelectorAll(".navlinks a, .explore-menu a").forEach(link => {
         link.addEventListener("click", function (e) {
             if (!mobile.matches) return;
-            document.querySelector(".navlinks")?.classList.remove("open");
-            if (link.pathname === location.pathname && link.hash) {
+            close();
+            if (page(link.pathname) === page(location.pathname) && link.hash) {
                 e.preventDefault();
                 history.pushState(null, "", link.hash);
+                mark();
                 requestAnimationFrame(() => jump(link.hash));
+            } else {
+                nav?.querySelectorAll("a").forEach(a => a.classList.toggle("selected", a === link));
             }
         });
     });
+
+    document.addEventListener("click", e => { if (!nav?.contains(e.target) && !button?.contains(e.target)) close(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    window.addEventListener("popstate", mark);
+    window.addEventListener("pageshow", () => { close(); mark(); });
     window.addEventListener("load", () => { if (mobile.matches && location.hash) setTimeout(() => jump(location.hash), 100); });
 })();
+
+// Send customers back to the same site they submitted a form from (staging or live).
+document.querySelectorAll('input[name="redirect"]').forEach(input => {
+    input.value = new URL("thank-you.html", window.location.href).href;
+});
