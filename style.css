@@ -2093,3 +2093,16 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 
 /* Keep the floating Inquiries button clear of the footer policy links */
 footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+/* Fleet Quotation: equal heights for all single-line fields */
+#fleetForm .field input,
+#fleetForm .field select { height: 48px; min-height: 48px; line-height: 22px; }
+#fleetForm .field select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 36px;
+    background: #080808 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 13px center;
+}
+@media (min-width: 521px) {
+    #fleetForm .field-grid .field { justify-content: flex-end; }
+}
