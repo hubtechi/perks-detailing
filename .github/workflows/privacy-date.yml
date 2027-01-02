@@ -1,7 +1,7 @@
 name: Update privacy date
 on:
   push:
-    branches: [staging]
+    branches: [main]
     paths: [privacy.html]
 permissions:
   contents: write
