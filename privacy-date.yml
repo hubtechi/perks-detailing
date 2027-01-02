@@ -1,0 +1,18 @@
+name: Update privacy date
+on:
+  push:
+    branches: [staging]
+    paths: [privacy.html]
+permissions:
+  contents: write
+jobs:
+  date:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          D=$(TZ=Asia/Dubai date +'%-d %B %Y')
+          sed -i "s|<span class=\"last-updated\">[^<]*</span>|<span class=\"last-updated\">$D</span>|g" privacy.html
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git diff --quiet || (git commit -am "Update privacy policy date" && git push)
